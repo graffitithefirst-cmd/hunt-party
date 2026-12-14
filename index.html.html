@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>ของเกม huntshow down</title>
+<meta name="claude:search" content="เว็บแอปคู่หูปาร์ตี้ Hunt: Showdown ภาษาไทย ธีมป้ายประกาศจับคาวบอย ฉากบึงยามค่ำพร้อมเสียงฮัมบรรยากาศ เช็คชื่อรายวัน จัดอันดับพญาตุ๋ยดุ้ย วงล้อสุ่มเพื่อนร่วมทีม วงล้อชะตาคนแปลกหน้าแบบฆ่า/ไม่ฆ่า/ป่วน (ฆ่าตอนออก ลูกซอง ระเบิด) และสุ่มเซ็ตอาวุธสายป่วนหลายหมวด บทบาท กระสุน เครื่องมือ กติกา (party companion, chaos loadout randomizer)">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Pridi:wght@300;400;600&family=Rye&display=swap">
+<style>
+/* Single dark western look: a saloon wall with parchment wanted posters */
+:root{
+  color-scheme:dark;
+  --night:#0e0b08; --wood:#1b140e; --line:#4a3820; --gold:#d9a93f; --blood:#a3201c; --paper:#e6d3a8; --ink:#2a1a0c; --text:#efe4c9; --dim:#a8977a;
+  --display:'Chonburi','Pridi',serif; --body:'Pridi','Noto Serif Thai',serif; --west:'Rye','Chonburi',serif;
+}
+body{background:var(--night);color:var(--text);font:300 16px/1.6 var(--body)}
+*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.35}
+h1{font-size:clamp(1.8rem,7vw,3rem);color:var(--gold);text-shadow:0 3px 0 #000}
+h2{font-size:1.35rem;color:var(--gold)}
+h3{font-size:1.15rem}
+.west{font-family:var(--west);letter-spacing:.12em}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;border-bottom:3px double var(--line);padding-bottom:12px}
+header p{margin:0;color:var(--dim)}
+button{font:600 .95rem var(--body);color:var(--text);background:var(--wood);border:1px solid var(--gold);border-radius:3px;padding:9px 16px;cursor:pointer}
+button:hover:not(:disabled){background:#35260f}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+button.gold{background:var(--gold);color:var(--ink)}
+button.gold:hover:not(:disabled){background:#efc25a}
+button.red{background:var(--blood);border-color:#e0574a}
+button.red:hover:not(:disabled){background:#bf2a24}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}
+nav button{padding:10px 4px;border-color:var(--line)}
+nav button[aria-selected=true],nav button[aria-selected=true]:hover:not(:disabled){background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media(max-width:480px){nav{grid-template-columns:repeat(2,1fr)}}
+section{display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.box{background:var(--wood);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dim{color:var(--dim);margin:0}
+.warn{border:2px solid var(--blood);background:#2a0f0c;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+/* wanted poster */
+.poster{position:relative;background:var(--paper) radial-gradient(ellipse at center,transparent 45%,rgba(110,70,20,.45));color:var(--ink);text-align:center;padding:16px;outline:2px solid var(--ink);outline-offset:-7px;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.poster .west{font-size:1.5rem}
+.poster .dim{color:#5c4424}
+.face{width:74px;height:74px;border:3px double var(--ink);display:grid;place-items:center;font:2rem var(--display);background:#c9b07c}
+.rank{font:1.05rem var(--display);padding:2px 12px;border:2px solid currentColor}
+.t0{outline:4px solid var(--gold);outline-offset:0;box-shadow:0 0 22px rgba(217,169,63,.45)} .t0 .rank{color:#7a5200}
+.t1 .rank,.t2 .rank{color:var(--blood)}
+.t2 .rank{background:var(--blood);color:var(--paper);border-color:var(--ink)}
+.t3{grid-column:1/-1;padding:56px 16px 70px;overflow:hidden;outline:6px solid var(--blood);outline-offset:0}
+.t3 .west{font-size:clamp(2rem,9vw,3.6rem);color:var(--blood)}
+.t3 .face{width:120px;height:120px;font-size:3.4rem}
+.t3 .rank{font-size:clamp(1.3rem,5vw,2rem);color:var(--blood)}
+.crown{position:absolute;top:10px;width:96px;transform:rotate(-12deg);animation:wob 1.6s ease-in-out infinite alternate}
+@keyframes wob{to{transform:rotate(12deg)}}
+.fire{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;pointer-events:none}
+.fire i{flex:1;margin:0 -8px;background:radial-gradient(ellipse at 50% 100%,#ffe27a 0,#ff8c1a 35%,#c9210f 60%,transparent 72%);transform-origin:bottom;animation:flick .5s ease-in-out infinite alternate}
+.fire i:nth-child(2n){animation-duration:.37s} .fire i:nth-child(3n){animation-duration:.66s;animation-delay:-.2s}
+@keyframes flick{from{transform:scaleY(.55);opacity:.8}to{transform:scaleY(1.1) skewX(6deg);opacity:1}}
+.poster button{background:var(--ink);border-color:var(--ink);color:var(--paper);position:relative;z-index:2}
+.poster button:hover:not(:disabled){background:var(--blood)}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-weight:600;font-variant-numeric:tabular-nums}
+.banner{text-align:center;background:var(--blood);border:3px double var(--paper);padding:14px;font:clamp(1.2rem,5vw,1.8rem)/1.4 var(--display)}
+.banner.ok{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.pop{animation:pop .7s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg)}}
+.status{font-weight:600}
+.status.pending{color:#ffb347} .status.confirmed{color:#8fd17a} .status.absent{color:#ff7a6b} .status.brief{color:#ffb347}
+.wheelbox{position:relative;width:min(100%,340px);margin:0 auto}
+.wheelbox canvas{width:100%;height:auto;display:block;transition:transform 4.2s cubic-bezier(.12,.7,.12,1)}
+.pin{position:absolute;top:-4px;left:50%;margin-left:-14px;width:0;height:0;border:14px solid transparent;border-top:30px solid var(--paper);filter:drop-shadow(0 2px 2px #000);z-index:2}
+ol{margin:0;padding-left:1.4em} li.hit{color:var(--gold);font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0} dt{color:var(--gold);font-weight:600} dd{margin:0;min-width:0}
+textarea{width:100%;min-height:180px;background:#000;color:var(--text);border:1px solid var(--line);font:14px/1.5 var(--body);padding:10px}
+.fly{position:fixed;z-index:20;pointer-events:none;font-size:2rem;transform:translate(-50%,-50%)}
+#bayou{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.box{background:rgba(27,20,14,.9);box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.6)}
+nav button{background:rgba(27,20,14,.92)}
+.poster{box-shadow:0 10px 24px rgba(0,0,0,.7),inset 0 0 50px rgba(80,45,10,.45)}
+.poster::before,.poster::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#000 0 38%,#4a2c12 42% 58%,transparent 70%)}
+.poster::before{top:22px;right:26px} .poster::after{bottom:34px;left:20px}
+.music{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;font-size:.9rem}
+.music a{color:var(--gold)}
+.file{border:1px solid var(--line);padding:9px 16px;cursor:pointer;background:var(--wood);font-weight:600}
+.file:focus-within{outline:3px solid var(--paper)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.tag{display:inline-block;font-size:.8rem;padding:0 8px;border:1px solid currentColor;margin-right:8px;white-space:nowrap}
+.tag.kill{color:#ff7a6b}.tag.spare{color:#8fd17a}.tag.chaos{color:#ffb347}.tag.care{color:#7ac7ff}
+.banner .tag,.banner.ok .tag{color:inherit}
+.linkbtn{display:inline-block;font:600 .95rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--gold);border-radius:3px;padding:9px 16px;text-decoration:none}
+.linkbtn:hover{background:#fff3d0}.linkbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+audio{width:100%;max-width:360px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+
+<canvas id="bayou" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="west" style="color:var(--blood)">BAYOU BOUNTY · 1896</div>
+      <h1>ของเกม huntshow down</h1>
+      <p id="today"></p>
+    </div>
+    <button id="mute" data-act="mute"></button>
+  </header>
+  <div class="music">
+    <button id="hum" type="button" aria-pressed="false">เปิดเสียงฮัมกลางบึง</button>
+    <label class="file">เปิดเพลงจากเครื่อง<input id="song" type="file" accept="audio/*"></label>
+    <a href="https://www.youtube.com/results?search_query=Hunt+Showdown+Rise+Up+Dead+Man+Port+Sulphur+Band" target="_blank" rel="noopener">ฟังเพลงจริง Rise Up Dead Man บน YouTube</a>
+    <audio id="player" controls loop hidden></audio>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="checkin">เช็คชื่อ</button>
+    <button role="tab" data-tab="fate">ชะตาตี้</button>
+    <button role="tab" data-tab="loadout">ของลงสนาม</button>
+    <button role="tab" data-tab="board">กระดานประจาน</button>
+  </nav>
+  <main id="view"></main>
+  <div class="row" style="margin-top:24px;justify-content:center">
+    <button class="gold" data-act="copy">คัดลอกรายงานประจำวัน</button>
+    <span id="msg" role="status"></span>
+  </div>
+  <textarea id="report" hidden readonly aria-label="รายงานประจำวัน" style="margin-top:12px"></textarea>
+</div>
+
+<script>
+/* ===== แก้ชื่อ / ของ / ภารกิจ ได้ตรงนี้ ===== */
+const MEMBERS = [
+  {id:'first', name:'พี่เฟิร์ส', mark:'ฟ'},
+  {id:'model', name:'พี่โมเดล', mark:'ม'},
+  {id:'ice',   name:'น้องไอซ์ (ไอ้เด็ก)', mark:'อ'}
+];
+const LOADOUT = {
+  role:['มือสังหารใจร้อน ยิงก่อนถามทีหลัง','นักซุ่มตัวเงียบ','สายถล่ม ระเบิดคือชีวิต','เจ้าแห่งกับดัก','หมอประจำตี้ (ชุบ/ฮีลคนอื่นก่อนตัวเอง)','ตัวเปิดเกม ต้องเป็นคนยิงนัดแรกเสมอ','บอดี้การ์ดบอส คอยคุ้มกันคนแบกค่าหัว','นักสู้ประชิด เข้าไปชนอย่างเดียว','ตัวป่วน ยิงแล้วต้องหัวเราะทุกครั้ง','คนเก็บกวาด ต้องเก็บศพให้ครบทุกตัว'],
+  primary:['ธนู (Bow)','หน้าไม้ (Crossbow)','ลูกซองหักลำคู่','ลูกซองปั๊ม','ลูกซองออโต้','ลูกซองสั้นสไตล์ใกล้ชิด','Winfield M1873 (ลีเวอร์)','Springfield 1866','Mosin-Nagant M1891','Vetterli 71 Karabiner','Sparks LRR (ซุ่มยิง)','Martini-Henry','Lebel 1886','Berthier Mle 1892','Nitro Express Rifle (ปืนช้างฟัน)','ปืนกลมือสายสาด','ปืนไรเฟิลซุ่มยิงลำยาว','ดาบซามูไร (ปืนหลักคือดาบ!)','Chu-Ko-Nu (หน้าไม้ยิงรัว)','LeMat (ปืนลูกโม่ลำกล้องคู่)','Maynard','Marathon','Mako 1895 Cyclone','Centennial','Krag','Drilling (ปืนสามลำกล้อง)','Specter 1882','Romero 77','Terminus','Flame Rifle (ปืนพ่นไฟ)'],
+  ammo:['กระสุนธรรมดา','กระสุนเพลิง','กระสุนระเบิด','กระสุนพิษ','กระสุนเจาะเกราะ','กระสุนหัวแตก (Dumdum)','กระสุนควัน (Choke)'],
+  secondary:['ปืนพกลูกโม่','Nagant M1895','Dolch 96','Bornheim No. 3','Scottfield Model 3','ปืนพลุ','ปืนพกจิ๋ว Derringer','ปืนพกสั้นสองลำกล้อง','หน้าไม้มือเดียว','ปืนพกกึ่งออโต้'],
+  melee:['มีดสั้น','มีดหนัก','ขวานมือ','สนับมือ','ค้อนทุบ','ดาบสั้น','ไม้กระบอง','ขวานรบ','มีดขว้างล้วน (ไม่มีมีดเข้าเล่ม)','มือเปล่า (หมัดอย่างเดียว)','มีดพร้า (Machete)','ดาบเซเบอร์','ไม้เบสบอล','Dusters (สนับมือเหล็ก)','ขวานขว้าง','หอกขว้าง'],
+  tools:['ไดนาไมต์แท่ง','ไดนาไมต์มัด','ระเบิดขวดไฟ','ระเบิดสะเก็ด','ระเบิดควันพิษ (Choke Bomb)','ระเบิดควัน','ตัวล่อพลุ (Decoy Fuse)','พลุสัญญาณ (Fusees)','มีดขว้าง','กับดักหมี','กับดักลวดหนาม (Concertina)','กับดักพิษ','กับดักระเบิด (Trip Mine)','กับดักเตือนภัย','กล้องส่องทางไกล','ถุงทรายกันกระสุน','ขวดไฟสำรอง','กับดักล่อเสียง','ระเบิดรังผึ้ง (Hive Bomb)','ระเบิดกาว (Sticky Bomb)','ระเบิดแฟลช','ขวานขว้าง','หอกขว้าง','Spyglass (กล้องส่อง)','Bomb Lance (หอกระเบิด)','ด้วงระเบิด (Beetle)','ปืนยิงระเบิด (Bomb Launcher)'],
+  cons:['ยาฟื้นพลัง (Vitality Shot)','ยาเพิ่มสเตมินา','ยาถอนพิษ (Antidote)','ชุดปฐมพยาบาล','ยาเร่งความเร็ว','ยาป้องกันไฟ','ขวดเหล้าแก้เมา (ฮีลเล็กน้อย)','ผ้าพันแผลมือสอง'],
+  rules:['ห้ามใช้ของฮีลจนกว่าจะฆ่าได้ 1 ตัว','ต้องยิงเปิดก่อนเสมอ','ห้ามวิ่ง ให้เดินย่องอย่างเดียว','ห้ามพูดชื่อศัตรู ให้เรียกว่า "คุณลูกค้า"','รีโหลดเมื่อไหร่ต้องตะโกนบอกเพื่อน','ห้ามเล็งผ่านศูนย์ ยิงเอวเท่านั้น','ห้ามใช้กล้องหรือเครื่องมือส่องดู','ต้องขว้างระเบิดก่อนยิงทุกครั้งที่เห็นศัตรู','ห้ามพูดเลย สื่อสารด้วยเสียงฮัมเท่านั้น','ย่อลุกรัว ๆ ทุกครั้งที่ยิงโดนคน','ใช้ได้แค่อาวุธรอง อาวุธหลักเอาไว้สะพายโชว์','ต้องอยู่ห่างเพื่อนไม่เกิน 10 เมตรตลอด','ถ้าตายต้องเล่าความรู้สึกสุดท้ายให้เพื่อนฟัง 10 วินาที','ห้ามเปิดประตูเอง ให้เพื่อนเปิดให้เท่านั้น','ห้ามนั่งพักหรือเก็บของ ต้องเก็บขณะเดินเท่านั้น','ต้องเรียกชื่อเพื่อนด้วยคำว่า "นายท่าน" ทุกครั้ง','ห้ามยิงศัตรูที่อยู่ไกลเกิน 20 เมตร','ใครฆ่าได้ก่อน ได้สิทธิ์สั่งกติกาให้คนอื่น','ต้องเปลี่ยนอาวุธทุกครั้งที่ฆ่าคนได้','ห้ามใช้ระเบิดทุกชนิด เว้นแต่เพื่อนอนุญาต']
+};
+const KIND={kill:'💀 ฆ่า',spare:'🕊️ ไม่ฆ่า',chaos:'🎭 ป่วน',care:'🤝 ดูแล'};
+const FATES = [
+  {k:'kill',t:'ฆ่ามันตอนออกจากเกม รอจังหวะมันถึงจุด Extraction แล้วยิงก่อนมันกดออก'},
+  {k:'kill',t:'ฆ่าด้วยลูกซองเท่านั้น ต้องยิงระยะประชิดติดหน้า'},
+  {k:'kill',t:'ฆ่าด้วยระเบิดเท่านั้น (ไดนาไมต์ / ขวดไฟ / ระเบิดสะเก็ด) ห้ามใช้อย่างอื่น'},
+  {k:'kill',t:'ฆ่าด้วยมีดหรืออาวุธระยะประชิดเท่านั้น ต้องเข้าไปแทงถึงตัว'},
+  {k:'kill',t:'ฆ่าด้วยกับดัก วางไว้ให้มันเหยียบเอง แล้วรอดูเฉย ๆ'},
+  {k:'kill',t:'เจอหน้าฆ่าทันที ไม่ต้องคุย ไม่ต้องทักทาย'},
+  {k:'kill',t:'ฆ่าด้วยธนูหรือหน้าไม้ ยิงหัวจากที่ไกล เงียบ ๆ'},
+  {k:'kill',t:'ฆ่าตอนมันกำลังรีโหลด หรือกำลังเก็บของ ต้องจังหวะนี้เท่านั้น'},
+  {k:'kill',t:'ฆ่ามันตอนกำลังถือค่าหัวบอสหรือกำลังหนีออก แล้วเก็บค่าหัวต่อเอง'},
+  {k:'kill',t:'ฆ่าด้วยปืนพกเท่านั้น ปืนหลักห้ามแตะ'},
+  {k:'spare',t:'ตานี้ไม่ฆ่า ใจดีไว้ก่อน'},
+  {k:'spare',t:'ไม่ฆ่า ปล่อยมันไปเฉย ๆ เหมือนไม่เคยเห็น'},
+  {k:'spare',t:'ไม่ฆ่า แต่ต้องคุยกับมันด้วยภาษาไทยตลอด ไม่ว่ามันจะเข้าใจไหม'},
+  {k:'spare',t:'เป็นพันธมิตรชั่วคราวจนเก็บบอสเสร็จ แล้วค่อยตัดสินใจกันที่จุดออก'},
+  {k:'spare',t:'โหวตในตี้ ฆ่าหรือไม่ฆ่า ถ้าเสมอให้เด็กสุดชี้ขาด'},
+  {k:'chaos',t:'โยนระเบิดควัน/แฟลชใส่ให้มันงงเล่น ๆ แค่ขำ ๆ ห้ามฆ่า'},
+  {k:'chaos',t:'ยิงขู่ใส่เท้ามัน ให้ตกใจแต่ห้ามโดนตัว'},
+  {k:'chaos',t:'ใช้มันเป็นตัวล่อ ดันไปเปิดทางข้างหน้า ถ้ารอดค่อยว่ากัน'},
+  {k:'chaos',t:'แกล้งทำเป็นไม่รู้จัก แยกกันเดินคนละฝั่งแมพ'},
+  {k:'chaos',t:'ตามหลังมันเงียบ ๆ ไม่ให้รู้ตัว ถ้ามันหันมาต้องหมอบทันที'},
+  {k:'chaos',t:'ย่อลุกใส่หน้ามันรัว ๆ ทุกครั้งที่เจอ'},
+  {k:'chaos',t:'ปาระเบิดขวดไฟให้ตกห่างตัวมัน 5 เมตร ดูมันวิ่งเล่น'},
+  {k:'care',t:'ดูแลมันอย่างดีเหมือนไข่ในหิน ห้ามให้มันล้ม'},
+  {k:'care',t:'ถ้ามันล้ม ต้องชุบให้ได้ก่อนตัวเอง'},
+  {k:'care',t:'ตามติดชีวิตมัน 24 ชม. มันไปไหนเราไปด้วย'}
+];
+const MISSIONS = ['เก็บค่าหัวบอสแล้วออกจากแมพให้ครบทั้ง 3 คน','ฆ่าฮันเตอร์ฝั่งตรงข้ามด้วยอาวุธระยะประชิด 1 ครั้ง','ห้ามแยกกันเกินระยะมองเห็นตลอดทั้งตา','หาเบาะแสให้ครบก่อนยิงปืนนัดแรกใส่คน','ปล่อยให้น้องเล็กสุดเป็นคนสั่งทีม 1 ตา','ชุบเพื่อนให้ได้อย่างน้อย 1 ครั้งแบบหล่อ ๆ'];
+const RANKS = [
+  {min:5,cls:'t3',name:'พญาตุ๋ยดุ้ยแห่งปี'},
+  {min:3,cls:'t2',name:'มหาตุ๋ยดุ้ย'},
+  {min:1,cls:'t1',name:'คุณตุ๋ยดุ้ย'},
+  {min:0,cls:'t0',name:'สายแข็งประจำตี้'}
+];
+
+const MIN_FULL = 45;   // อยู่ครบกี่นาทีถึงนับว่ามาเล่น
+const MIN_BRIEF = 15;  // ต่ำกว่านี้นับว่าตุ๋ยดุ้ย
+
+/* ===== ข้อมูล ===== */
+const KEY='huntparty.v1';
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pad=n=>String(n).padStart(2,'0');
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const thDate=k=>new Date(k+'T12:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const each=f=>Object.fromEntries(MEMBERS.map(m=>[m.id,f(m)]));
+const newDay=()=>({date:todayKey(),closed:false,att:each(()=>'none'),time:{},excused:{},waiting:false,result:null,mins:null,loadouts:{},eggs:{},mission:null,fate:null});
+const fresh=()=>({since:todayKey(),day:newDay(),stats:each(()=>({present:0,streak:0,absent:0,brief:0})),undo:null,mute:false});
+let S=load(), confirming=null, spinning=false, angle=0, storageOK=true;
+
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.day&&d.stats) return upgrade(d)}catch(e){}
+  return fresh();
+}
+function upgrade(d){
+  const y=d.day;y.time=y.time||{};y.excused=y.excused||{};
+  MEMBERS.forEach(m=>{d.stats[m.id].brief=d.stats[m.id].brief||0;
+    if(y.att[m.id]==='confirmed'&&!y.time[m.id])y.time[m.id]={since:Date.now(),total:0}});
+  if(y.closed&&!y.result){y.result=Object.fromEntries(MEMBERS.map(m=>[m.id,y.att[m.id]==='confirmed'?'full':'absent']));y.mins={}}
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOK=false}}
+function rollover(){
+  const d=S.day;
+  if(d.date===todayKey()) return;
+  const untouched=Object.values(d.att).every(v=>v==='none');
+  if(d.closed||untouched){S.day=newDay();S.undo=null;save()}
+}
+const rankOf=id=>RANKS.find(r=>S.stats[id].absent>=r.min);
+const msOf=id=>{const t=S.day.time[id];return t?t.total+(t.since?Date.now()-t.since:0):0};
+const minsOf=id=>S.day.closed?(S.day.mins[id]||0):Math.floor(msOf(id)/60000);
+const outcome=id=>{
+  if(S.day.closed)return S.day.result[id];
+  if(S.day.att[id]!=='confirmed')return 'absent';
+  if(S.day.excused[id])return 'full';
+  const n=minsOf(id);return n>=MIN_FULL?'full':n>=MIN_BRIEF?'brief':'absent';
+};
+const OUT={full:'มาเล่น +1',brief:'ตุ๋ยแวบ',absent:'ตุ๋ยดุ้ย +1'};
+const playing=()=>MEMBERS.filter(m=>S.day.att[m.id]==='confirmed'&&S.day.time[m.id]&&S.day.time[m.id].since);
+const present=()=>MEMBERS.filter(m=>S.day.att[m.id]==='confirmed');
+const absentees=()=>S.day.closed?MEMBERS.filter(m=>S.day.result[m.id]==='absent'):[];
+const full=()=>S.day.closed?MEMBERS.every(m=>S.day.result[m.id]==='full'):playing().length===MEMBERS.length;
+
+/* ===== เสียง ===== */
+let ac;
+function audio(){if(S.mute)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}catch(e){return null}}
+function tone(f,t,dur,type='square',vol=.12,end){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(end)o.frequency.linearRampToValueAtTime(end,s+dur);g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+dur);o.connect(g).connect(a.destination);o.start(s);o.stop(s+dur)}
+function noise(dur,freq,vol){const a=audio();if(!a)return;const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;n.connect(f).connect(g).connect(a.destination);n.start()}
+const sfx={
+  gun(){noise(.6,2500,.7);tone(120,0,.25,'sine',.4,40)},
+  horn(){[[311,0,.3],[294,.32,.3],[277,.64,.3],[262,.96,.9]].forEach(([f,t,d],i)=>tone(f,t,d,'sawtooth',.14,i===3?f*.88:f))},
+  win(){[392,523,659,784].forEach((f,i)=>tone(f,i*.12,.35,'square',.1))},
+  egg(){noise(.25,700,.8);tone(300,0,.2,'sine',.2,80)},
+  wheel(ms){let t=0,gap=.05;while(t<ms/1000){tone(900,t,.03,'square',.07);t+=gap;gap*=1.07}}
+};
+
+/* ===== หน้าจอ ===== */
+const TABS=['checkin','fate','loadout','board'];
+let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'checkin';
+
+function qr(){
+  let cells='',n=21,seed=[...S.day.date].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+  const eye=(x,y)=>[[0,0],[14,0],[0,14]].find(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    seed=(seed*1103515245+12345)>>>0;
+    const e=eye(x,y);let on=(seed>>>16)&1;
+    if(e){const r=Math.max(Math.abs(x-e[0]-3),Math.abs(y-e[1]-3));on=r!==2}
+    if(on)cells+=`M${x} ${y}h1v1h-1z`;
+  }
+  return `<svg viewBox="-2 -2 25 25" width="150" role="img" aria-label="QR จำลอง"><rect x="-2" y="-2" width="25" height="25" fill="#fff"/><path d="${cells}" fill="#000"/></svg>`;
+}
+
+const STATUS={none:'ยังไม่เช็คชื่อ',pending:'รออนุมัติ',confirmed:'ยืนยันแล้ว'};
+const waitButton=()=>!S.day.closed&&playing().length===2&&!S.day.waiting?'<button class="gold" data-act="wait">เล่นสองคนรอก่อน</button>':'';
+function viewCheckin(){
+  const d=S.day, late=d.date!==todayKey(), pending=MEMBERS.some(m=>d.att[m.id]==='pending');
+  const cards=MEMBERS.map(m=>{
+    const a=d.att[m.id], o=outcome(m.id), on=d.time[m.id]&&d.time[m.id].since;
+    const btn=(act,label,cls='')=>`<button class="${cls}" data-act="${act}" data-id="${m.id}">${label}</button>`;
+    let line=STATUS[a],cls=a,buttons='';
+    if(d.closed){cls=o==='full'?'confirmed':o;line=`${OUT[o]}${a==='confirmed'?` (อยู่ ${minsOf(m.id)} นาที)`:''}`}
+    else if(a==='none')buttons=btn('checkin','เช็คชื่อเข้าตี้','gold');
+    else if(a==='pending')buttons=btn('confirm','ยืนยันตัวตน (Confirm)','red')+btn('cancel','ปฏิเสธ');
+    else{
+      cls=on?'confirmed':'pending';line=`${on?'กำลังเล่น':'เลิกเล่นแล้ว'} · ${minsOf(m.id)} นาที`;
+      buttons=(on?btn('leave','เลิกเล่นแล้ว','red'):btn('back','กลับมาเล่นต่อ','gold'))+btn('excuse',d.excused[m.id]?'ถอนการยกเว้น':'ยกเว้น (มีเหตุจำเป็น)')+btn('cancel','ยกเลิกเช็คชื่อ');
+    }
+    const hint=!d.closed&&a==='confirmed'?`<div class="dim">${d.excused[m.id]?'ได้รับการยกเว้น นับว่ามาเล่น':o==='full'?'ครบเวลาแล้ว นับว่ามาเล่น':o==='brief'?`อีก ${MIN_FULL-minsOf(m.id)} นาทีถึงจะนับว่ามาเล่น`:`ถ้าเลิกตอนนี้โดนตุ๋ยดุ้ย (ขั้นต่ำ ${MIN_BRIEF} นาที)`}</div>`:'';
+    return `<div class="box"><h3>${m.name}</h3><div class="status ${cls}">${line}</div>${hint}<div class="dim">ยศ: ${rankOf(m.id).name}</div>${buttons?`<div class="row">${buttons}</div>`:''}</div>`}).join('');
+  let close;
+  if(d.closed) close=`<div class="box"><h3>สรุปยอดวันนี้แล้ว</h3><p class="dim">เปิดรับเช็คชื่อใหม่วันถัดไป ถ้ากดผิดให้ย้อนการสรุปได้</p><div class="row">${S.undo?'<button data-act="undo">ย้อนการสรุป</button>':''}<button class="gold" data-tab="fate">ดูชะตาตี้</button></div></div>`;
+  else if(confirming==='close') close=`<div class="warn"><b>เลิกตี้และสรุปยอดของ${thDate(d.date)}?</b>${MEMBERS.map(m=>`<div>${m.name}: ${d.att[m.id]==='confirmed'?minsOf(m.id)+' นาที':'ไม่ได้เช็คชื่อ'} → ${OUT[outcome(m.id)]}</div>`).join('')}<div class="row"><button class="red" data-act="close">ยืนยันสรุปยอด</button><button data-act="no">เล่นต่อก่อน</button></div></div>`;
+  else close=`<div class="row" style="justify-content:center">${waitButton()}<button class="red" data-act="ask-close" ${pending?'disabled':''}>เลิกตี้ สรุปยอดประจำวัน</button>${pending?'<span class="dim">ยืนยันหรือปฏิเสธคนที่รออนุมัติก่อน</span>':''}</div>`;
+  const rule=`<p class="dim" style="text-align:center">อยู่ ${MIN_FULL} นาทีขึ้นไป = มาเล่น · ${MIN_BRIEF}–${MIN_FULL-1} นาที = ตุ๋ยแวบ (ไม่ได้ไม่เสีย) · ต่ำกว่า ${MIN_BRIEF} นาที = ตุ๋ยดุ้ย</p>`;
+  return `${late?`<div class="warn"><b>ยังไม่ได้สรุปยอดของ${thDate(d.date)}</b><div>สรุปยอดก่อน หรือทิ้งรายการนั้นแล้วเริ่มวันใหม่</div><div class="row"><button data-act="discard">ทิ้ง ไม่นับสถิติ</button></div></div>`:''}
+    <div class="grid">${cards}</div>${rule}${close}
+    <div class="poster" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:20px">${qr()}
+      <div style="max-width:30ch"><h3>ใบเรียกตัวประจำวัน</h3><p style="margin:4px 0;word-break:break-all">huntparty.example/join/${d.date}</p><p class="dim">QR และลิงก์นี้เป็นของจำลอง สแกนแล้วไม่ไปไหน ให้กดปุ่ม "เช็คชื่อเข้าตี้" บนหน้าจอนี้</p></div></div>`;
+}
+
+const fateHtml=i=>{const f=FATES[i];return f?`<span class="tag ${f.k}">${KIND[f.k]}</span>${f.t}`:''};
+function viewFate(){
+  const d=S.day;
+  if(full()){
+    return `<div class="banner ok pop">ตี้ครบพร้อมบวก!</div><div class="poster"><div class="west">SECRET MISSION</div><h3>ภารกิจลับประจำวัน</h3><p style="font-size:1.25rem;font-weight:600;margin:0">${d.mission||'ยังไม่ได้เปิดซอง'}</p><button data-act="mission">${d.mission?'สุ่มภารกิจใหม่':'เปิดซองภารกิจ'}</button></div>`;
+  }
+  let banners;
+  if(d.closed){
+    banners=MEMBERS.map(m=>d.result[m.id]==='absent'?`<div class="banner pop">ยินดีต้อนรับคุณตุ๋ยดุ้ย ${m.name}!</div>`:d.result[m.id]==='brief'?`<div class="banner ok">${m.name} ตุ๋ยแวบ โผล่มา ${minsOf(m.id)} นาที</div>`:'').join('');
+    if(!present().length) return banners+`<p class="dim" style="text-align:center">ตี้แตกทั้งตี้ วันนี้ไม่มีใครเหลือให้หมุนวงล้อ</p>`;
+  }else{
+    const n=playing().length;
+    if(!(d.waiting&&n>0)) return `<div class="box"><h3>${n===2?'มากันสองคนแล้ว':'ยังตัดสินชะตาไม่ได้'}</h3><p class="dim">${n===2?'กดเล่นสองคนรอก่อน แล้วหมุนวงล้อหาชะตาของคนแปลกหน้าได้เลย':'ครบ 3 คนจะได้ภารกิจลับ ถ้ามีกันสองคน กดเล่นรอก่อนได้'}</p><div class="row">${waitButton()}<button data-tab="checkin">ไปเช็คชื่อ</button></div></div>`;
+    const missing=MEMBERS.filter(m=>!playing().includes(m)).map(m=>m.name).join(', ');
+    banners=`<div class="banner">เล่นรอก่อน ยังรอ ${missing}</div>`;
+  }
+  return `${banners}<div class="box"><h3 style="text-align:center">วงล้อชะตาเพื่อนร่วมทีมคนแปลกหน้า</h3>
+    <div class="wheelbox"><div class="pin"></div><canvas id="wheel" width="680" height="680" aria-label="วงล้อสุ่ม"></canvas></div>
+    <div class="row" style="justify-content:center"><button class="red" data-act="spin">หมุนวงล้อ</button></div>
+    <div class="banner ok" id="verdict" ${d.fate===null?'hidden':''}>${d.fate===null?'':fateHtml(d.fate)}</div>
+    <ol>${FATES.map((f,i)=>`<li class="${d.fate===i?'hit':''}">${fateHtml(i)}</li>`).join('')}</ol></div>`;
+}
+
+function drawWheel(){
+  const c=$('#wheel');if(!c)return;
+  const x=c.getContext('2d'),r=340,step=2*Math.PI/FATES.length,cols=['#a3201c','#1b140e','#d9a93f','#5a3a18','#e6d3a8'];
+  FATES.forEach((f,i)=>{
+    const a=-Math.PI/2+i*step;
+    x.beginPath();x.moveTo(r,r);x.arc(r,r,r-8,a,a+step);x.closePath();x.fillStyle=cols[i%cols.length];x.fill();x.lineWidth=4;x.strokeStyle='#d9a93f';x.stroke();
+    const m=a+step/2;x.fillStyle=(i%5===2||i%5===4)?'#2a1a0c':'#efe4c9';x.font=Math.min(90,Math.round(1300/FATES.length))+'px Rye, serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,r+Math.cos(m)*r*(FATES.length>12?.8:.62),r+Math.sin(m)*r*(FATES.length>12?.8:.62));
+  });
+  x.beginPath();x.arc(r,r,46,0,7);x.fillStyle='#d9a93f';x.fill();x.lineWidth=8;x.strokeStyle='#2a1a0c';x.stroke();
+  c.style.transition='none';c.style.transform=`rotate(${angle}deg)`;c.offsetHeight;c.style.transition='';
+}
+
+function spin(btn){
+  const c=$('#wheel');if(!c||spinning)return;
+  spinning=true;btn.disabled=true;$('#verdict').hidden=true;
+  const i=Math.floor(Math.random()*FATES.length),step=360/FATES.length;
+  const target=360-(i*step+step/2)+(Math.random()-.5)*step*.6;
+  angle+=360*5+((target-angle)%360+360)%360;
+  c.style.transform=`rotate(${angle}deg)`;sfx.wheel(3800);
+  const day=S.day;
+  setTimeout(()=>{spinning=false;if(S.day!==day)return render();S.day.fate=i;save();sfx.gun();render()},4300);
+}
+
+const pickN=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+const rollSet=()=>({role:pick(LOADOUT.role),primary:pick(LOADOUT.primary),ammo:pick(LOADOUT.ammo),secondary:pick(LOADOUT.secondary),melee:pick(LOADOUT.melee),tools:pickN(LOADOUT.tools,3),cons:pickN(LOADOUT.cons,2),rules:pickN(LOADOUT.rules,2)});
+const loadWho=()=>MEMBERS.filter(m=>S.day.closed?S.day.att[m.id]==='confirmed':S.day.att[m.id]!=='none');
+function viewLoadout(){
+  const who=loadWho();
+  if(!who.length) return `<div class="box"><h3>คลังแสงยังปิดอยู่</h3><p class="dim">เช็คชื่อเข้าตี้ก่อนถึงจะสุ่มของได้</p><div class="row"><button class="gold" data-tab="checkin">ไปเช็คชื่อ</button></div></div>`;
+  const row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
+  const card=m=>{const l=S.day.loadouts[m.id];
+    const body=l?`<dl class="pop">${row('บทบาท',l.role||'-')}${row('อาวุธหลัก',l.primary)}${row('กระสุน',l.ammo||'-')}${row('อาวุธรอง',l.secondary)}${row('อาวุธประชิด',l.melee||'-')}${row('เครื่องมือ',(l.tools||l.items||[]).join(' + '))}${row('ยา',(l.cons||[]).join(' + ')||'-')}<dt>กติกาตานี้</dt><dd style="color:#ff9b8c">${(l.rules||[l.handicap]).join('<br>')}</dd></dl>`:'<p class="dim">ยังไม่ได้สุ่มของ</p>';
+    return `<div class="box"><h3>${m.name}</h3>${body}<button class="gold" data-act="roll" data-id="${m.id}">${l?'สุ่มใหม่':'สุ่มเซ็ตของลงสนาม'}</button></div>`};
+  return `<div class="row" style="justify-content:center"><button class="red" data-act="rollall">🎲 สุ่มทั้งตี้เลย</button><a class="linkbtn" href="https://richardcqc.github.io/Hunt-Showdown-Chaos-Loadout/" target="_blank" rel="noopener">🔗 เปิดเว็บสุ่มของจริง (Hunt Chaos Loadout)</a></div><p class="dim" style="text-align:center">เว็บนั้นสุ่มได้ตามเลเวลและงบจริงในเกม ส่วนตัวสุ่มในหน้านี้เน้นกติกาป่วนๆ ใช้คู่กันได้</p><div class="grid">${who.map(card).join('')}</div>`;
+}
+
+const CROWN='<svg class="crown" viewBox="0 0 100 60" aria-hidden="true"><path d="M8 52 2 10l25 20L50 2l23 28 25-20-6 42z" fill="#d9a93f" stroke="#2a1a0c" stroke-width="3"/><circle cx="50" cy="40" r="6" fill="#a3201c"/></svg>';
+function viewBoard(){
+  const list=[...MEMBERS].sort((a,b)=>S.stats[b.id].absent-S.stats[a.id].absent||S.stats[a.id].present-S.stats[b.id].present);
+  const posters=list.map(m=>{
+    const s=S.stats[m.id],r=rankOf(m.id),top=r.cls==='t3';
+    const place=1+list.filter(o=>S.stats[o.id].absent>s.absent).length;
+    return `<article class="poster ${r.cls}">${top?CROWN+'<div class="west">WANTED</div>':`<div class="west">อันดับ ${place}</div>`}
+      <div class="face">${m.mark}</div><h3>${m.name}</h3><div class="rank">${r.name}</div>
+      ${s.absent&&!top?'<div>ยินดีต้อนรับคุณตุ๋ยดุ้ย!</div>':''}${top?'<div style="font-weight:600">ประกาศจับ! หายตัวไปจนเป็นตำนาน</div>':''}
+      <div class="stats"><span>ตุ๋ยดุ้ย ${s.absent} ครั้ง</span><span>มาเล่น ${s.present} วัน</span><span>ตุ๋ยแวบ ${s.brief} ครั้ง</span><span>ต่อเนื่อง ${s.streak} วัน</span></div>
+      ${s.absent?`<div class="row" style="justify-content:center"><button data-act="egg" data-id="${m.id}">ปาไข่เน่า</button><button data-act="boo" data-id="${m.id}">โห่ฮา</button></div><div class="dim">วันนี้โดนไปแล้ว ${S.day.eggs[m.id]||0} ดอก</div>`:''}
+      ${top?'<div class="fire">'+'<i></i>'.repeat(12)+'</div>':''}</article>`}).join('');
+  const reset=confirming==='reset'?`<div class="warn"><b>ล้างสถิติทั้งหมดของรอบนี้?</b><div>วันมาเล่น ต่อเนื่อง และตุ๋ยดุ้ยของทุกคนจะกลับเป็น 0 กู้คืนไม่ได้</div><div class="row"><button class="red" data-act="reset">ล้างสถิติ</button><button data-act="no">ไม่ล้าง</button></div></div>`:`<div class="row" style="justify-content:space-between"><span class="dim">นับสถิติตั้งแต่${thDate(S.since)}</span><button data-act="ask-reset">รีเซ็ตสถิติรายเดือน</button></div>`;
+  return `<h2>ทำเนียบพญาตุ๋ยดุ้ย</h2><div class="grid">${posters}</div>${reset}`;
+}
+
+function render(){
+  rollover();
+  $('#today').textContent=thDate(todayKey());
+  $('#mute').textContent=S.mute?'เสียง: ปิด':'เสียง: เปิด';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  $('#view').innerHTML=(storageOK?'':'<div class="warn">เบราว์เซอร์นี้บันทึกข้อมูลไม่ได้ สถิติจะหายเมื่อปิดหน้า</div>')+'<section>'+({checkin:viewCheckin,fate:viewFate,loadout:viewLoadout,board:viewBoard})[tab]()+'</section>';
+  if(tab==='fate')drawWheel();
+}
+
+function go(t){tab=t;confirming=null;try{history.replaceState(null,'','#'+t)}catch(e){}render()}
+
+function closeDay(){
+  if(S.day.closed||Object.values(S.day.att).includes('pending'))return;
+  S.undo=JSON.parse(JSON.stringify(S.stats));
+  const result=each(m=>outcome(m.id)),mins=each(m=>minsOf(m.id));
+  MEMBERS.forEach(m=>{const s=S.stats[m.id],r=result[m.id];
+    if(r==='full'){s.present++;s.streak++}else if(r==='brief')s.brief++;else{s.absent++;s.streak=0}});
+  const late=S.day.date!==todayKey();
+  S.day.result=result;S.day.mins=mins;S.day.closed=true;
+  if(absentees().length)sfx.horn();else sfx.win();
+  save();
+  if(!late)tab='fate';
+}
+
+function report(){
+  const d=S.day,L=['🤠 ของเกม huntshow down','📅 '+thDate(d.date)+(d.closed?'':' (ยังไม่สรุปยอด)'),''];
+  MEMBERS.forEach(m=>{const s=S.stats[m.id],a=d.att[m.id];L.push(`• ${m.name}: ${d.closed?{full:'✅ มาเล่น',brief:'⏱️ ตุ๋ยแวบ',absent:'❌ ตุ๋ยดุ้ย'}[d.result[m.id]]:STATUS[a]}${a==='confirmed'?` (${minsOf(m.id)} นาที)`:''}`,`   ยศ ${rankOf(m.id).name} | ขาด ${s.absent} | แวบ ${s.brief} | มา ${s.present} | ต่อเนื่อง ${s.streak}`+(d.eggs[m.id]?` | 🥚 ${d.eggs[m.id]}`:''))});
+  absentees().forEach(m=>L.push('',`📢 ยินดีต้อนรับคุณตุ๋ยดุ้ย ${m.name}!`));
+  if(full()&&d.mission)L.push('','🔥 ตี้ครบพร้อมบวก! ภารกิจลับ: '+d.mission);
+  if(!full()&&d.fate!==null)L.push('','🎡 ชะตาเพื่อนสุ่ม: '+(FATES[d.fate]?KIND[FATES[d.fate].k]+' '+FATES[d.fate].t:''));
+  const lo=MEMBERS.filter(m=>d.loadouts[m.id]&&d.att[m.id]!=='none');
+  if(lo.length){L.push('','🔫 ของลงสนามตานี้');lo.forEach(m=>{const l=d.loadouts[m.id];L.push(`• ${m.name}${l.role?' ['+l.role+']':''}: ${l.primary}${l.ammo?' ('+l.ammo+')':''} / ${l.secondary}${l.melee?' / '+l.melee:''} / ${(l.tools||l.items||[]).join(' + ')}${l.cons?' / '+l.cons.join(' + '):''}`,`   กติกา: ${(l.rules||[l.handicap]).join(' / ')}`)})}
+  return L.join('\n');
+}
+function copyReport(){
+  const text=report(),box=$('#report'),msg=$('#msg');
+  const manual=()=>{box.hidden=false;box.value=text;box.focus();box.select();msg.textContent='คัดลอกอัตโนมัติไม่ได้ กดค้างหรือ Ctrl+C ที่ข้อความด้านล่าง'};
+  try{navigator.clipboard.writeText(text).then(()=>{box.hidden=true;msg.textContent='คัดลอกแล้ว ไปแปะใน LINE / Discord ได้เลย';setTimeout(()=>msg.textContent='',4000)},manual)}catch(e){manual()}
+}
+
+function fly(btn,ch){
+  const r=btn.getBoundingClientRect(),el=document.createElement('div');el.className='fly';el.textContent=ch;document.body.append(el);
+  const tx=r.left+r.width/2,ty=r.top-90;
+  if(!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return el.remove();
+  el.animate([{left:Math.random()*innerWidth+'px',top:innerHeight+'px'},{left:tx+'px',top:ty+'px',offset:.8},{left:tx+'px',top:ty+30+'px',opacity:0}],{duration:800,fill:'forwards'}).onfinish=()=>el.remove();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.tab)return go(b.dataset.tab);
+  const {act,id}=b.dataset;if(!act)return;
+  if(act==='spin')return spin(b);
+  if(act==='copy')return copyReport();
+  if(act==='checkin'){S.day.att[id]='pending';tone(660,0,.15)}
+  else if(act==='confirm'){S.day.att[id]='confirmed';S.day.time[id]={since:Date.now(),total:0};full()?sfx.win():sfx.gun()}
+  else if(act==='leave'){const t=S.day.time[id];if(t.since){t.total+=Date.now()-t.since;t.since=null}}
+  else if(act==='back'){S.day.time[id].since=Date.now();tone(660,0,.15)}
+  else if(act==='excuse')S.day.excused[id]=!S.day.excused[id];
+  else if(act==='wait'){S.day.waiting=true;tab='fate';sfx.gun()}
+  else if(act==='cancel'){S.day.att[id]='none';delete S.day.loadouts[id];delete S.day.time[id];delete S.day.excused[id]}
+  else if(act==='ask-close')confirming='close';
+  else if(act==='close'){confirming=null;closeDay()}
+  else if(act==='undo'){if(S.undo){S.stats=S.undo;S.undo=null;S.day.closed=false;S.day.result=null;S.day.mins=null}}
+  else if(act==='discard'){S.day=newDay();confirming=null}
+  else if(act==='no')confirming=null;
+  else if(act==='mission'){S.day.mission=pick(MISSIONS.filter(x=>x!==S.day.mission));sfx.gun()}
+  else if(act==='roll'){S.day.loadouts[id]=rollSet();sfx.gun()}
+  else if(act==='rollall'){loadWho().forEach(m=>{S.day.loadouts[m.id]=rollSet()});sfx.gun()}
+  else if(act==='egg'||act==='boo'){S.day.eggs[id]=(S.day.eggs[id]||0)+1;fly(b,act==='egg'?'🥚':'👎');act==='egg'?sfx.egg():sfx.horn()}
+  else if(act==='ask-reset')confirming='reset';
+  else if(act==='reset'){const mute=S.mute;S=fresh();S.mute=mute;confirming=null}
+  else if(act==='mute'){S.mute=!S.mute;if(S.mute){stopHum();$('#player').pause()}}
+  save();render();
+});
+/* ===== เสียงฮัมบรรยากาศ (ทำนองแต่งใหม่) ===== */
+let humBus=null,humTimer;
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function voice(a,out,n,t,d,vol){
+  const g=a.createGain(),lp=a.createBiquadFilter(),lfo=a.createOscillator(),depth=a.createGain();
+  lp.type='lowpass';lp.frequency.value=520;lp.Q.value=3;
+  lfo.frequency.value=4.6;depth.gain.value=hz(n)*.012;lfo.connect(depth);
+  [-7,0,7].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=hz(n);o.detune.value=c;depth.connect(o.frequency);o.connect(lp);o.start(t);o.stop(t+d+.1)});
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.35,d/3));g.gain.setValueAtTime(vol,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  lp.connect(g).connect(out);lfo.start(t);lfo.stop(t+d+.1);
+}
+function stomp(a,out,t){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(35,t+.3);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(out);o.start(t);o.stop(t+.45)}
+function humLoop(a,out,t){
+  const beat=.9;let at=t;
+  [[52,2],[55,1],[57,1],[59,3],[57,1],[55,2],[52,2],[50,1],[52,3],[59,2],[60,1],[59,1],[55,2],[54,2],[52,4]].forEach(([n,len])=>{voice(a,out,n,at,len*beat*1.04,.07);at+=len*beat});
+  const total=at-t;
+  voice(a,out,40,t,total/2+.3,.045);voice(a,out,40,t+total/2,total/2+.3,.045);
+  for(let s=0;s<total-.1;s+=beat*2)stomp(a,out,t+s);
+  humTimer=setTimeout(()=>{if(humBus===out)humLoop(a,out,at)},(at-a.currentTime-1)*1000);
+}
+function stopHum(){clearTimeout(humTimer);if(humBus){humBus.disconnect();humBus=null}const b=$('#hum');b.textContent='เปิดเสียงฮัมกลางบึง';b.setAttribute('aria-pressed','false')}
+$('#hum').addEventListener('click',()=>{
+  if(humBus)return stopHum();
+  if(S.mute){S.mute=false;save();render()}
+  const a=audio();if(!a)return;
+  $('#player').pause();
+  humBus=a.createGain();humBus.gain.value=.8;humBus.connect(a.destination);
+  humLoop(a,humBus,a.currentTime+.1);
+  $('#hum').textContent='ปิดเสียงฮัม';$('#hum').setAttribute('aria-pressed','true');
+});
+$('#song').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const p=$('#player');stopHum();
+  if(p.src)URL.revokeObjectURL(p.src);
+  p.src=URL.createObjectURL(f);p.hidden=false;
+  if(S.mute){S.mute=false;save();render()}
+  p.play().catch(()=>{});
+});
+
+/* ===== ฉากบึงยามค่ำ ===== */
+(function(){
+  const c=$('#bayou'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const back=document.createElement('canvas');let w,h,flies=[],crows=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function branch(g,px,py,len,ang,wid,depth){
+    const ex=px+Math.cos(ang)*len,ey=py+Math.sin(ang)*len;
+    g.lineWidth=wid;g.beginPath();g.moveTo(px,py);g.lineTo(ex,ey);g.stroke();
+    if(depth<2&&Math.random()<.7){const l=rnd(14,48);g.save();g.lineWidth=1;g.globalAlpha=.7;for(let i=0;i<7;i++){g.beginPath();g.moveTo(ex+i*2-7,ey);g.quadraticCurveTo(ex+rnd(-9,9),ey+l*.6,ex+i*2-7+rnd(-4,4),ey+l*rnd(.5,1));g.stroke()}g.restore()}
+    if(depth>0)for(let i=0;i<2;i++)branch(g,ex,ey,len*rnd(.6,.8),ang+(i?1:-1)*rnd(.3,.9),wid*.6,depth-1);
+  }
+  function tree(g,px,base,height,wid,color){
+    g.strokeStyle=g.fillStyle=color;g.lineCap='round';
+    g.beginPath();g.moveTo(px-wid*1.8,base);g.quadraticCurveTo(px-wid*.5,base-height*.25,px-wid*.35,base-height);g.lineTo(px+wid*.35,base-height);g.quadraticCurveTo(px+wid*.5,base-height*.25,px+wid*1.8,base);g.fill();
+    for(let i=0;i<4;i++)branch(g,px,base-height*(.55+i*.14),height*rnd(.1,.18),i%2?rnd(-.6,-.1):rnd(-3,-2.5),wid*.3,3);
+  }
+  function build(){
+    w=c.width=back.width=innerWidth;h=c.height=back.height=innerHeight;
+    const g=back.getContext('2d'),water=h*.82;
+    let s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'#1a1210');s.addColorStop(.55,'#4a2413');s.addColorStop(.82,'#8a4a1c');s.addColorStop(1,'#080605');
+    g.fillStyle=s;g.fillRect(0,0,w,h);
+    const mx=w*.8,my=h*.17,r=Math.min(w,h)*.08;
+    s=g.createRadialGradient(mx,my,r*.5,mx,my,r*5);s.addColorStop(0,'rgba(255,190,110,.45)');s.addColorStop(1,'rgba(255,150,70,0)');g.fillStyle=s;g.fillRect(0,0,w,h);
+    g.fillStyle='#f2d6a0';g.beginPath();g.arc(mx,my,r,0,7);g.fill();
+    for(let px=0;px<w+40;px+=rnd(40,90))tree(g,px,water,rnd(h*.18,h*.4),rnd(3,7),'#3a1f12');
+    /* กระท่อมยกพื้น */
+    g.fillStyle='#140c08';const hx=w*.16,hy=water-34;g.fillRect(hx,hy-34,74,34);g.beginPath();g.moveTo(hx-12,hy-34);g.lineTo(hx+40,hy-62);g.lineTo(hx+86,hy-34);g.fill();[6,34,66].forEach(d=>g.fillRect(hx+d,hy,4,34));g.fillStyle='#ffb04a';g.fillRect(hx+30,hy-24,11,13);
+    g.fillStyle='#090706';g.fillRect(0,water,w,h-water);
+    for(let i=0;i<90;i++){g.fillStyle=`rgba(230,150,70,${rnd(.04,.22)})`;g.fillRect(rnd(mx-w*.3,mx+w*.12),rnd(water+4,h),rnd(10,60),1)}
+    tree(g,w*.02,h,h*1.05,Math.max(9,w*.018),'#0a0705');tree(g,w*.98,h,h*.9,Math.max(8,w*.015),'#0a0705');
+    flies=Array.from({length:28},()=>({x:rnd(0,w),y:rnd(h*.45,h),p:rnd(0,7)}));
+    crows=Array.from({length:4},(_,i)=>({x:rnd(0,w),y:h*.1+i*rnd(18,34),v:rnd(.4,.9),p:rnd(0,7)}));
+  }
+  let last=0;
+  function frame(t){
+    if(!still)requestAnimationFrame(frame);
+    if(t-last<40&&!still)return;last=t;
+    x.drawImage(back,0,0);
+    for(let i=0;i<5;i++){
+      const fx=((t*.008*(i+1)+i*w*.37)%(w*1.6))-w*.3,fy=h*(.7+i*.055),fr=Math.max(220,w*.35);
+      x.save();x.translate(fx,fy);x.scale(1,.16);const s=x.createRadialGradient(0,0,0,0,0,fr);s.addColorStop(0,'rgba(200,185,160,.13)');s.addColorStop(1,'rgba(200,185,160,0)');x.fillStyle=s;x.fillRect(-fr,-fr,fr*2,fr*2);x.restore();
+    }
+    flies.forEach(f=>{const a=.35+.65*Math.abs(Math.sin(t*.0015+f.p));x.fillStyle=`rgba(255,196,90,${a})`;x.fillRect(f.x+Math.sin(t*.0006+f.p)*24,f.y+Math.cos(t*.0008+f.p)*14,2,2)});
+    x.strokeStyle='#0a0705';x.lineWidth=2;
+    crows.forEach(k=>{const cx=(k.x+t*.03*k.v)%(w+80)-40,f=Math.sin(t*.008+k.p)*5;x.beginPath();x.moveTo(cx-10,k.y-f);x.quadraticCurveTo(cx-4,k.y-3,cx,k.y);x.quadraticCurveTo(cx+4,k.y-3,cx+10,k.y-f);x.stroke()});
+  }
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;build();if(still)frame(0)},200)});
+  build();requestAnimationFrame(frame);
+})();
+
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);go(TABS.includes(h)?h:'checkin')});
+addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!spinning)render()});
+render();
+setInterval(()=>{if(tab==='checkin'&&!S.day.closed&&!spinning&&playing().length&&!$('#view').contains(document.activeElement))render()},20000);
+if(document.fonts)document.fonts.ready.then(()=>{if(!spinning)drawWheel()});
+</script>
+</body>
+</html>
