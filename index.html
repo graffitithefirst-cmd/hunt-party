@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>ของเกม huntshow down</title>
-<meta name="claude:search" content="เว็บแอปคู่หูปาร์ตี้ Hunt: Showdown ภาษาไทย ธีมป้ายประกาศจับคาวบอย ฉากบึงยามค่ำพร้อมเสียงฮัมบรรยากาศ เช็คชื่อรายวัน จัดอันดับพญาตุ๋ยดุ้ย วงล้อสุ่มเพื่อนร่วมทีม วงล้อชะตาคนแปลกหน้าแบบฆ่า/ไม่ฆ่า/ป่วน (ฆ่าตอนออก ลูกซอง ระเบิด) และสุ่มเซ็ตอาวุธสายป่วนหลายหมวด บทบาท กระสุน เครื่องมือ กติกา (party companion, chaos loadout randomizer)">
+<meta name="claude:search" content="เว็บแอปคู่หูปาร์ตี้ Hunt: Showdown ภาษาไทย ธีมป้ายประกาศจับคาวบอย ฉากบึงยามค่ำพร้อมเสียงฮัมบรรยากาศ เช็คชื่อรายวัน จัดอันดับพญาตุ๋ยดุ้ย วงล้อสุ่มเพื่อนร่วมทีม วงล้อชะตาคนแปลกหน้าแบบฆ่า/ไม่ฆ่า/ป่วน (ฆ่าตอนออก ลูกซอง ระเบิด) บัตร QR ประจำตัวให้เพื่อนยื่นโฮสต์สแกนเช็คชื่อ และสุ่มเซ็ตอาวุธสายป่วนหลายหมวด บทบาท กระสุน เครื่องมือ กติกา (party companion, chaos loadout randomizer)">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Pridi:wght@300;400;600&family=Rye&display=swap">
 <style>
@@ -97,6 +97,11 @@ nav button{background:rgba(27,20,14,.92)}
 .banner .tag,.banner.ok .tag{color:inherit}
 .linkbtn{display:inline-block;font:600 .95rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--gold);border-radius:3px;padding:9px 16px;text-decoration:none}
 .linkbtn:hover{background:#fff3d0}.linkbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#scanner{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#cam{width:min(100%,420px);aspect-ratio:1;object-fit:cover;border:3px double var(--gold);background:#000}
+#scanmsg{font-weight:600;text-align:center}
+select,input{font:inherit;color:var(--text);background:#000;border:1px solid var(--line);padding:9px;border-radius:3px;min-width:0}
+.qrbox{background:#fff;padding:6px;width:min(100%,260px)}.qrbox svg{display:block;width:100%;height:auto}
 audio{width:100%;max-width:360px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -131,6 +136,9 @@ audio{width:100%;max-width:360px}
   <textarea id="report" hidden readonly aria-label="รายงานประจำวัน" style="margin-top:12px"></textarea>
 </div>
 
+<div id="scanner" hidden role="dialog" aria-label="สแกนบัตร"><video id="cam" playsinline muted></video><div id="scanmsg" role="status"></div><button class="red" data-act="closescan">ปิดกล้อง</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script>
 /* ===== แก้ชื่อ / ของ / ภารกิจ ได้ตรงนี้ ===== */
 const MEMBERS = [
@@ -197,6 +205,27 @@ const thDate=k=>new Date(k+'T12:00:00').toLocaleDateString('th-TH',{weekday:'lon
 const each=f=>Object.fromEntries(MEMBERS.map(m=>[m.id,f(m)]));
 const newDay=()=>({date:todayKey(),closed:false,att:each(()=>'none'),time:{},excused:{},waiting:false,result:null,mins:null,loadouts:{},eggs:{},mission:null,fate:null});
 const fresh=()=>({since:todayKey(),day:newDay(),stats:each(()=>({present:0,streak:0,absent:0,brief:0})),undo:null,mute:false});
+/* ===== บัตร QR ===== */
+const CARDKEY='huntcard.v1',ROLEKEY='hunthost.v1';
+const MYCARD=(()=>{const m=location.hash.match(/^#card=([a-z0-9-]+)&s=([A-Za-z0-9]+)/);
+  try{if(m){const c={id:m[1],s:m[2]};localStorage.setItem(CARDKEY,JSON.stringify(c));localStorage.removeItem(ROLEKEY);history.replaceState(null,'',location.pathname+location.search);return c}
+    if(localStorage.getItem(ROLEKEY)==='host')return null;const c=JSON.parse(localStorage.getItem(CARDKEY));return c&&c.id&&c.s?c:null}catch(e){return m?{id:m[1],s:m[2]}:null}})();
+function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)}
+const codeFor=(id,secret,day)=>h53(secret+'|'+id+'|'+day).toString(36).toUpperCase().padStart(6,'0').slice(-6);
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR บัตรประจำตัว"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}catch(e){return ''}}
+let cardDrawn=false;
+function renderCard(){
+  if(cardDrawn)return;cardDrawn=true;
+  const m=MEMBERS.find(x=>x.id===MYCARD.id),w=$('.wrap'),day=todayKey();
+  const out='<div class="row" style="justify-content:center;margin-top:20px"><button class="gold" data-act="tohost">ใช้เครื่องนี้เป็นโฮสต์วันนี้</button><button data-act="unlink">เอาบัตรออกจากเครื่องนี้</button></div>';
+  if(!m){w.innerHTML='<div class="warn"><b>ลิงก์บัตรไม่ถูกต้อง</b><div>ขอลิงก์บัตรใหม่จากโฮสต์</div></div>'+out;return}
+  const code=codeFor(m.id,MYCARD.s,day),svg=qrSvg('HUNT|'+m.id+'|'+code);
+  w.innerHTML=`<header><div><div class="west" style="color:var(--blood)">BAYOU BOUNTY · 1896</div><h1>บัตรประจำตัว</h1><p>${thDate(day)}</p></div></header>
+  <div class="poster t0" style="margin-top:20px"><div class="west">BOUNTY PASS</div><div class="face">${m.mark}</div><h3>${m.name}</h3>
+  ${svg?`<div class="qrbox">${svg}</div>`:'<div class="dim">โหลดตัวสร้าง QR ไม่ได้ ใช้รหัสด้านล่างแทน</div>'}
+  <div class="west" style="font-size:2rem;letter-spacing:.3em">${code}</div>
+  <div class="dim">ยื่น QR นี้ให้โฮสต์สแกนเพื่อเช็คชื่อ หรือบอกรหัส 6 ตัว รหัสเปลี่ยนทุกวัน</div></div>${out}`;
+}
 let S=load(), confirming=null, spinning=false, angle=0, storageOK=true;
 
 function load(){
@@ -249,18 +278,6 @@ const sfx={
 const TABS=['checkin','fate','loadout','board'];
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'checkin';
 
-function qr(){
-  let cells='',n=21,seed=[...S.day.date].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
-  const eye=(x,y)=>[[0,0],[14,0],[0,14]].find(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    seed=(seed*1103515245+12345)>>>0;
-    const e=eye(x,y);let on=(seed>>>16)&1;
-    if(e){const r=Math.max(Math.abs(x-e[0]-3),Math.abs(y-e[1]-3));on=r!==2}
-    if(on)cells+=`M${x} ${y}h1v1h-1z`;
-  }
-  return `<svg viewBox="-2 -2 25 25" width="150" role="img" aria-label="QR จำลอง"><rect x="-2" y="-2" width="25" height="25" fill="#fff"/><path d="${cells}" fill="#000"/></svg>`;
-}
-
 const STATUS={none:'ยังไม่เช็คชื่อ',pending:'รออนุมัติ',confirmed:'ยืนยันแล้ว'};
 const waitButton=()=>!S.day.closed&&playing().length===2&&!S.day.waiting?'<button class="gold" data-act="wait">เล่นสองคนรอก่อน</button>':'';
 function viewCheckin(){
@@ -285,8 +302,7 @@ function viewCheckin(){
   const rule=`<p class="dim" style="text-align:center">อยู่ ${MIN_FULL} นาทีขึ้นไป = มาเล่น · ${MIN_BRIEF}–${MIN_FULL-1} นาที = ตุ๋ยแวบ (ไม่ได้ไม่เสีย) · ต่ำกว่า ${MIN_BRIEF} นาที = ตุ๋ยดุ้ย</p>`;
   return `${late?`<div class="warn"><b>ยังไม่ได้สรุปยอดของ${thDate(d.date)}</b><div>สรุปยอดก่อน หรือทิ้งรายการนั้นแล้วเริ่มวันใหม่</div><div class="row"><button data-act="discard">ทิ้ง ไม่นับสถิติ</button></div></div>`:''}
     <div class="grid">${cards}</div>${rule}${close}
-    <div class="poster" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:20px">${qr()}
-      <div style="max-width:30ch"><h3>ใบเรียกตัวประจำวัน</h3><p style="margin:4px 0;word-break:break-all">huntparty.example/join/${d.date}</p><p class="dim">QR และลิงก์นี้เป็นของจำลอง สแกนแล้วไม่ไปไหน ให้กดปุ่ม "เช็คชื่อเข้าตี้" บนหน้าจอนี้</p></div></div>`;
+    ${passBox()}`;
 }
 
 const fateHtml=i=>{const f=FATES[i];return f?`<span class="tag ${f.k}">${KIND[f.k]}</span>${f.t}`:''};
@@ -364,7 +380,66 @@ function viewBoard(){
   return `<h2>ทำเนียบพญาตุ๋ยดุ้ย</h2><div class="grid">${posters}</div>${reset}`;
 }
 
+function ensureSecrets(){S.secrets=S.secrets||{};let ch=false;MEMBERS.forEach(m=>{if(!S.secrets[m.id]){const a=new Uint8Array(9);crypto.getRandomValues(a);S.secrets[m.id]=[...a].map(x=>(x%36).toString(36)).join('');ch=true}});if(ch)save()}
+const passLink=id=>location.href.split('#')[0]+'#card='+id+'&s='+S.secrets[id];
+function copyText(text,okMsg){const box=$('#report'),msg=$('#msg');
+  const manual=()=>{box.hidden=false;box.value=text;box.focus();box.select();msg.textContent='คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความด้านล่างแล้วคัดลอกเอง'};
+  try{navigator.clipboard.writeText(text).then(()=>{box.hidden=true;msg.textContent=okMsg;setTimeout(()=>msg.textContent='',5000)},manual)}catch(e){manual()}}
+function setScanMsg(t,ok){const e=$('#scanmsg'),g=$('#msg');e.textContent=t;e.style.color=ok?'#8fd17a':'#ffb347';if(g)g.textContent=t}
+function checkinBy(id,code){
+  const m=MEMBERS.find(x=>x.id===id),d=S.day;
+  if(!m)return setScanMsg('ไม่รู้จักบัตรนี้',false);
+  if(String(code).trim().toUpperCase()!==codeFor(id,S.secrets[id],todayKey()))return setScanMsg('รหัสของ '+m.name+' ไม่ถูกต้อง หรือเป็นบัตรของวันก่อน',false);
+  if(d.date!==todayKey())return setScanMsg('ยังมีวันเก่าที่ยังไม่สรุป ไปสรุปที่แท็บเช็คชื่อก่อน',false);
+  if(d.closed)return setScanMsg('วันนี้สรุปยอดไปแล้ว',false);
+  if(d.att[id]==='confirmed')return setScanMsg(m.name+' เช็คชื่อแล้ว',true);
+  d.att[id]='confirmed';d.time[id]={since:Date.now(),total:0};
+  full()?sfx.win():sfx.gun();save();render();setScanMsg('✅ ยืนยัน '+m.name+' แล้ว',true);
+}
+function checkinCode(text){const p=String(text).trim().split('|');if(p[0]!=='HUNT'||p.length<3)return setScanMsg('QR นี้ไม่ใช่บัตรของตี้เรา',false);checkinBy(p[1],p[2])}
+let camStream=null,scanTimer=null,lastScan={t:'',at:0};
+async function openScan(){
+  $('#scanner').hidden=false;setScanMsg('กำลังเปิดกล้อง...',false);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return setScanMsg('เบราว์เซอร์นี้เปิดกล้องไม่ได้ ปิดหน้าต่างนี้แล้วพิมพ์รหัสแทน',false);
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('#cam');v.srcObject=camStream;await v.play();
+    setScanMsg('ให้เพื่อนยื่น QR ในบัตรให้กล้องเห็น',true);
+    const det='BarcodeDetector' in window?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+    scanTimer=setInterval(async()=>{
+      if(!v.videoWidth)return;let text='';
+      try{
+        if(det){const r=await det.detect(v);text=r[0]?r[0].rawValue:''}
+        else if(window.jsQR){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const im=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,im.width,im.height);text=r?r.data:''}
+      }catch(e){}
+      if(text&&(text!==lastScan.t||Date.now()-lastScan.at>4000)){lastScan={t:text,at:Date.now()};checkinCode(text)}
+    },300);
+  }catch(e){setScanMsg('เปิดกล้องไม่ได้ (ต้องอนุญาตให้ใช้กล้อง) ปิดหน้าต่างนี้แล้วพิมพ์รหัสแทนได้',false)}
+}
+function closeScan(){clearInterval(scanTimer);if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}$('#scanner').hidden=true}
+const encBackup=()=>'HUNTBK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+const decBackup=t=>{const m=String(t).trim().match(/HUNTBK1:([A-Za-z0-9+/=]+)/);if(!m)return null;try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return d&&d.day&&d.stats&&d.secrets?d:null}catch(e){return null}};
+let pendingImport=null;
+function backupBox(){
+  const p=pendingImport,hasCard=(()=>{try{return !!localStorage.getItem(CARDKEY)}catch(e){return false}})();
+  const ask=confirming==='import'&&p?`<div class="warn"><b>นำเข้าข้อมูลชุดนี้?</b><div>ข้อมูลในเครื่องนี้จะถูกแทนที่ทั้งหมด ชุดที่นำเข้านับสถิติตั้งแต่${thDate(p.since)}</div><div class="row"><button class="red" data-act="doimport">ยืนยันนำเข้า</button><button data-act="no">ไม่นำเข้า</button></div></div>`:'';
+  return `<div class="box"><h3>วันที่โฮสต์ไม่อยู่ (ย้ายโฮสต์)</h3>
+  <p class="dim">คัดลอกรหัสสำรองข้อมูลส่งให้คนที่จะดูแลวันนั้น เขานำเข้าที่เครื่องตัวเองก็เป็นโฮสต์แทนได้ บัตร QR ของเพื่อนใช้ได้เหมือนเดิม เล่นเสร็จให้เขาคัดลอกรหัสส่งกลับ แล้วโฮสต์นำเข้าอีกครั้ง สถิติจะต่อกันไม่ขาด</p>
+  <div class="row"><button data-act="copybackup">คัดลอกรหัสสำรองข้อมูล</button></div>
+  <textarea id="bkin" aria-label="วางรหัสสำรองที่นี่" placeholder="วางรหัส HUNTBK1:... ที่ได้รับมาตรงนี้" style="min-height:70px"></textarea>
+  <div class="row"><button data-act="import">นำเข้าข้อมูล</button>${hasCard?'<button data-act="tocard">ใช้เครื่องนี้เป็นบัตรเพื่อนแทน</button>':''}</div>${ask}</div>`;
+}
+function passBox(){
+  const rows=MEMBERS.map(m=>`<div class="row" style="justify-content:space-between"><b>${m.name}</b><span class="row"><button data-act="copylink" data-id="${m.id}">คัดลอกลิงก์บัตร</button><button data-act="newsecret" data-id="${m.id}">ออกบัตรใหม่</button></span></div>`).join('');
+  return `<div class="box"><h3>บัตรประจำตัว QR (ยืนยันว่าเป็นใคร)</h3>
+  <p class="dim">โฮสต์ส่งลิงก์บัตรให้เพื่อนแต่ละคนครั้งเดียวทาง LINE เพื่อนเปิดลิงก์ในมือถือจะเห็น QR ของวันนี้ แล้วยื่นให้โฮสต์สแกนเพื่อเช็คชื่อ QR เปลี่ยนทุกวัน แคปภาพเก่าใช้ไม่ได้ ลิงก์ของใครส่งให้เจ้าตัวคนเดียว</p>
+  ${rows}
+  <div class="row"><button class="red" data-act="scan">📷 เปิดกล้องสแกนบัตรเพื่อน</button></div>
+  <div class="row"><select id="codeid" aria-label="ชื่อเพื่อน">${MEMBERS.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select><input id="codeval" maxlength="6" placeholder="รหัส 6 ตัวจากบัตร" aria-label="รหัสจากบัตร" autocomplete="off"><button data-act="code">ยืนยันรหัส</button></div></div>${backupBox()}`;
+}
 function render(){
+  if(MYCARD)return renderCard();
+  ensureSecrets();
   rollover();
   $('#today').textContent=thDate(todayKey());
   $('#mute').textContent=S.mute?'เสียง: ปิด':'เสียง: เปิด';
@@ -417,6 +492,17 @@ document.addEventListener('click',e=>{
   const {act,id}=b.dataset;if(!act)return;
   if(act==='spin')return spin(b);
   if(act==='copy')return copyReport();
+  if(act==='scan')return openScan();
+  if(act==='closescan')return closeScan();
+  if(act==='code')return checkinBy($('#codeid').value,$('#codeval').value);
+  if(act==='copylink')return copyText(passLink(id),'คัดลอกลิงก์บัตรแล้ว ส่งให้เจ้าตัวคนเดียว');
+  if(act==='newsecret'){delete S.secrets[id];ensureSecrets();return setScanMsg('ออกบัตรใหม่แล้ว ลิงก์เก่าใช้ไม่ได้ ต้องส่งลิงก์ใหม่ให้เจ้าตัว',true)}
+  if(act==='unlink'){try{localStorage.removeItem(CARDKEY)}catch(e){}return location.reload()}
+  if(act==='copybackup')return copyText(encBackup(),'คัดลอกรหัสสำรองแล้ว วางส่งใน LINE ให้คนที่จะดูแลแทน');
+  if(act==='import'){const d=decBackup($('#bkin').value);if(!d)return setScanMsg('รหัสสำรองไม่ถูกต้อง ต้องขึ้นต้นด้วย HUNTBK1:',false);pendingImport=d;confirming='import';return render()}
+  if(act==='doimport'){if(!pendingImport)return;const mute=S.mute;S=upgrade(pendingImport);S.mute=mute;pendingImport=null;confirming=null;ensureSecrets();save();render();return setScanMsg('นำเข้าข้อมูลแล้ว เครื่องนี้เป็นโฮสต์ของข้อมูลชุดนี้',true)}
+  if(act==='tohost'){try{localStorage.setItem(ROLEKEY,'host')}catch(e){}return location.reload()}
+  if(act==='tocard'){try{localStorage.removeItem(ROLEKEY)}catch(e){}return location.reload()}
   if(act==='checkin'){S.day.att[id]='pending';tone(660,0,.15)}
   else if(act==='confirm'){S.day.att[id]='confirmed';S.day.time[id]={since:Date.now(),total:0};full()?sfx.win():sfx.gun()}
   else if(act==='leave'){const t=S.day.time[id];if(t.since){t.total+=Date.now()-t.since;t.since=null}}
@@ -434,7 +520,7 @@ document.addEventListener('click',e=>{
   else if(act==='rollall'){loadWho().forEach(m=>{S.day.loadouts[m.id]=rollSet()});sfx.gun()}
   else if(act==='egg'||act==='boo'){S.day.eggs[id]=(S.day.eggs[id]||0)+1;fly(b,act==='egg'?'🥚':'👎');act==='egg'?sfx.egg():sfx.horn()}
   else if(act==='ask-reset')confirming='reset';
-  else if(act==='reset'){const mute=S.mute;S=fresh();S.mute=mute;confirming=null}
+  else if(act==='reset'){const mute=S.mute,sec=S.secrets;S=fresh();S.mute=mute;S.secrets=sec;confirming=null}
   else if(act==='mute'){S.mute=!S.mute;if(S.mute){stopHum();$('#player').pause()}}
   save();render();
 });
@@ -527,7 +613,7 @@ $('#song').addEventListener('change',e=>{
   build();requestAnimationFrame(frame);
 })();
 
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);go(TABS.includes(h)?h:'checkin')});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('card='))return location.reload();go(TABS.includes(h)?h:'checkin')});
 addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!spinning)render()});
 render();
